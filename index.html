@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 3장으로 만드는 15초 상품 영상 — 닥터훅</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F4F6; --card:#FFFFFF; --ink:#14171C; --muted:#5E6673;
+  --line:#D9DDE3; --accent:#2B4EFF; --mark:#FFE14D;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.65; word-break:keep-all;
+}
+img,video{display:block; max-width:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:6px}
+.wrap{max-width:1040px; margin:0 auto; padding:0 22px}
+
+.top{padding:22px 0 0; font-weight:700; font-size:16px}
+.top span{font-weight:400; color:var(--muted); margin-left:8px}
+
+/* 첫 화면 */
+.hero{display:grid; gap:36px; padding:36px 0 64px; align-items:center}
+.hero h1{
+  margin:0 0 18px; font-size:clamp(30px,6.4vw,50px); line-height:1.24;
+  font-weight:700; letter-spacing:-0.02em;
+}
+.hero p{margin:0 0 12px; max-width:30em}
+.hero .who{color:var(--muted); font-size:15px}
+.btn{
+  display:inline-block; margin-top:14px; padding:14px 22px; border-radius:12px;
+  background:var(--ink); color:#fff; font-weight:700; text-decoration:none; font-size:16px;
+}
+.btn:hover{background:var(--accent)}
+
+.make{display:flex; align-items:center; justify-content:center; gap:12px}
+.stack{display:grid; gap:10px; width:27%; max-width:132px; flex:none}
+.stack img{border-radius:12px; border:1px solid var(--line); aspect-ratio:1; object-fit:cover; width:100%}
+.plus{flex:none; font-size:22px; font-weight:700; color:var(--muted)}
+.phone{
+  width:min(50vw,270px); flex:none; background:var(--ink); padding:9px;
+  border-radius:34px;
+}
+.phone video{width:100%; aspect-ratio:9/16; border-radius:26px; background:#000; object-fit:cover}
+
+/* 구획 공통 */
+section{padding:56px 0; border-top:1px solid var(--line)}
+h2{margin:0 0 10px; font-size:clamp(24px,4.6vw,32px); line-height:1.3; letter-spacing:-0.015em}
+.lede{margin:0 0 30px; color:var(--muted); max-width:34em}
+.note{
+  display:inline; background:linear-gradient(transparent 55%, var(--mark) 55%);
+  color:var(--ink); font-weight:500;
+}
+
+/* 예시 세 편 */
+.sample{display:grid; gap:22px; padding:26px 0; border-top:1px dashed var(--line)}
+.sample:first-of-type{border-top:0; padding-top:0}
+.sample h3{margin:0 0 4px; font-size:21px}
+.sample .kind{margin:0 0 16px; color:var(--muted); font-size:15px}
+.sheet{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px}
+.sheet h4{margin:0 0 10px; font-size:15px; color:var(--muted); font-weight:500}
+.thumbs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; max-width:420px}
+.thumbs img{border-radius:10px; aspect-ratio:1; object-fit:cover; width:100%; border:1px solid var(--line)}
+.sheet dl{margin:0; display:grid; grid-template-columns:5.2em 1fr; gap:6px 10px; font-size:15.5px}
+.sheet dt{color:var(--muted)}
+.sheet dd{margin:0}
+.result{justify-self:center}
+.result .phone{width:min(64vw,250px)}
+
+/* 진행 순서 */
+.steps{margin:0; padding:0; list-style:none; counter-reset:s; display:grid; gap:14px}
+.steps li{
+  counter-increment:s; background:var(--card); border:1px solid var(--line);
+  border-radius:16px; padding:18px 18px 18px 62px; position:relative;
+}
+.steps li::before{
+  content:counter(s); position:absolute; left:18px; top:17px; width:30px; height:30px;
+  border-radius:50%; background:var(--ink); color:#fff; font-weight:700; font-size:15px;
+  display:grid; place-items:center;
+}
+.steps strong{display:block; font-size:18px; margin-bottom:2px}
+.steps span{color:var(--muted); font-size:15.5px}
+
+/* 값 */
+.price{display:grid; gap:14px}
+.price div{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px}
+.price .first{border:2px solid var(--ink)}
+.price b{display:block; font-size:30px; letter-spacing:-0.02em; line-height:1.2; margin:4px 0 6px}
+.price small{color:var(--muted); font-size:15px}
+
+/* 물어보시는 것 */
+details{border-bottom:1px solid var(--line); padding:4px 0}
+summary{cursor:pointer; padding:14px 0; font-weight:700; font-size:17.5px; list-style:none; display:flex; justify-content:space-between; gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"; color:var(--muted); font-weight:400; font-size:22px; line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px; color:var(--muted); max-width:36em}
+
+/* 신청 */
+.apply{background:var(--ink); color:#fff; border-radius:22px; padding:34px 24px; margin:8px 0 0}
+.apply h2{color:#fff}
+.apply p{margin:0 0 14px; color:#C9CED8; max-width:32em}
+.apply p b{color:#fff}
+.mail{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px}
+.mail a{color:#fff; font-weight:700; font-size:18px; word-break:break-all}
+.mail button{
+  font:inherit; font-size:15px; font-weight:700; padding:10px 16px; border-radius:10px;
+  border:1px solid #fff; background:transparent; color:#fff; cursor:pointer;
+}
+.mail button:hover{background:#fff; color:var(--ink)}
+footer{padding:30px 0 50px; color:var(--muted); font-size:14.5px}
+
+@media (min-width:820px){
+  body{font-size:18px}
+  .hero{grid-template-columns:1.1fr .9fr; padding:56px 0 84px}
+  .stack{max-width:150px}
+  .phone{width:290px}
+  .sample{grid-template-columns:1fr 250px; align-items:start; gap:40px}
+  .result .phone{width:250px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .price{grid-template-columns:1fr 1fr}
+  .apply{padding:48px 44px}
+}
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">닥터훅<span>셀러용 15초 상품 영상</span></div>
+
+  <header class="hero">
+    <div>
+      <h1>상품 사진 3장만 보내 주세요. 15초 영상으로 돌려 드릴게요.</h1>
+      <p>촬영도, 편집 프로그램도 필요 없어요. 스토어에 올려 두신 사진과 상품 소개 몇 줄이면 세로 영상 한 편이 24시간 안에 완성됩니다.</p>
+      <p class="who">광고 영상을 만드는 스튜디오 닥터훅이 한 편씩 직접 확인해서 보내 드려요.</p>
+      <a class="btn" href="#apply">신청 방법 보기</a>
+    </div>
+    <div class="make" aria-label="사진 3장이 영상 한 편이 되는 모습">
+      <div class="stack">
+        <img src="media/food_1.jpg" alt="유자청 병을 정면에서 찍은 사진">
+        <img src="media/food_2.jpg" alt="유자청과 찻잔을 함께 찍은 사진">
+        <img src="media/food_3.jpg" alt="유자청 병을 가까이에서 찍은 사진">
+      </div>
+      <div class="plus" aria-hidden="true">→</div>
+      <div class="phone">
+        <video src="media/food.mp4" poster="media/food_poster.jpg" muted loop playsinline preload="metadata" controls aria-label="유자청 예시 영상, 15초, 소리 없음"></video>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>이렇게 만들어져요</h2>
+    <p class="lede">왼쪽이 받은 것, 오른쪽이 돌려 드린 영상이에요. <span class="note">아래 세 편은 예시로 만든 가상 상품이고, 실제 판매 상품이 아니에요.</span></p>
+
+    <article class="sample">
+      <div>
+        <h3>수제 유자청</h3>
+        <p class="kind">식품 상품에 쓰는 구성</p>
+        <div class="sheet">
+          <h4>받은 사진과 문구</h4>
+          <div class="thumbs">
+            <img src="media/food_1.jpg" alt="유자청 병 정면 사진" loading="lazy">
+            <img src="media/food_2.jpg" alt="유자청과 찻잔 사진" loading="lazy">
+            <img src="media/food_3.jpg" alt="유자청 병 근접 사진" loading="lazy">
+          </div>
+          <dl>
+            <dt>첫 문구</dt><dd>유자 한 병의 시간</dd>
+            <dt>알릴 점</dt><dd>유자 과육이 보이는 한 병 / 따뜻한 물에 한 스푼</dd>
+            <dt>구성</dt><dd>유자청 1병, 500g</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="result">
+        <div class="phone">
+          <video src="media/food.mp4" poster="media/food_poster.jpg" muted loop playsinline preload="none" controls aria-label="유자청 예시 영상, 15초, 소리 없음"></video>
+        </div>
+      </div>
+    </article>
+
+    <article class="sample">
+      <div>
+        <h3>접이식 빨래 건조대</h3>
+        <p class="kind">생활용품에 쓰는 구성</p>
+        <div class="sheet">
+          <h4>받은 사진과 문구</h4>
+          <div class="thumbs">
+            <img src="media/living_1.jpg" alt="펼쳐 둔 건조대 사진" loading="lazy">
+            <img src="media/living_2.jpg" alt="수건을 널어 둔 건조대 사진" loading="lazy">
+            <img src="media/living_3.jpg" alt="접어서 벽에 세워 둔 건조대 사진" loading="lazy">
+          </div>
+          <dl>
+            <dt>첫 문구</dt><dd>빨래 널 자리, 어디?</dd>
+            <dt>알릴 점</dt><dd>날개를 펼쳐 사용하는 구조 / 수건 두 장도 넉넉하게 / 접어서 세워 두는 형태</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="result">
+        <div class="phone">
+          <video src="media/living.mp4" poster="media/living_poster.jpg" muted loop playsinline preload="none" controls aria-label="빨래 건조대 예시 영상, 15초, 소리 없음"></video>
+        </div>
+      </div>
+    </article>
+
+    <article class="sample">
+      <div>
+        <h3>무향 핸드크림 50ml</h3>
+        <p class="kind">뷰티 상품에 쓰는 구성</p>
+        <div class="sheet">
+          <h4>받은 사진과 문구</h4>
+          <div class="thumbs">
+            <img src="media/beauty_1.jpg" alt="핸드크림 튜브 사진" loading="lazy">
+            <img src="media/beauty_2.jpg" alt="핸드크림 튜브 근접 사진" loading="lazy">
+            <img src="media/beauty_3.jpg" alt="핸드크림 뚜껑 쪽 사진" loading="lazy">
+          </div>
+          <dl>
+            <dt>첫 문구</dt><dd>가방 속 작은 여유</dd>
+            <dt>알릴 점</dt><dd>향을 더하지 않은 무향 / 50ml 튜브 한 개 / 캡을 돌려 여는 타입</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="result">
+        <div class="phone">
+          <video src="media/beauty.mp4" poster="media/beauty_poster.jpg" muted loop playsinline preload="none" controls aria-label="핸드크림 예시 영상, 15초, 소리 없음"></video>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>진행은 세 단계예요</h2>
+    <p class="lede">사장님이 하실 일은 첫 단계 하나뿐이에요.</p>
+    <ol class="steps">
+      <li><strong>사진과 소개를 보내 주세요</strong><span>상품 사진 3장, 상품 이름, 알리고 싶은 점 세 가지면 돼요.</span></li>
+      <li><strong>24시간 안에 영상을 받아요</strong><span>15초 세로 영상 한 편을 파일로 보내 드려요.</span></li>
+      <li><strong>마음에 드시면 이어서 받아요</strong><span>매달 5편씩, 새 상품이나 다른 문구로 만들어 드려요.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>첫 한 편은 그냥 받아 보세요</h2>
+    <p class="lede">결과물을 먼저 보고 정하시면 돼요.</p>
+    <div class="price">
+      <div class="first">
+        첫 1편
+        <b>무료</b>
+        <small>지금은 선착순 열 분까지 받고 있어요.</small>
+      </div>
+      <div>
+        이후 매달 5편
+        <b>59,000원</b>
+        <small>부가세 포함이에요. 한 편에 11,800원꼴입니다.</small>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>자주 물어보시는 것</h2>
+    <details>
+      <summary>사진은 어떤 걸 보내면 되나요?</summary>
+      <p>스토어에 올려 두신 상품 사진이면 충분해요. 정사각 사진도 잘리지 않게 넣어 드려요. 상품이 또렷하게 보이는 사진으로 3장만 골라 주세요.</p>
+    </details>
+    <details>
+      <summary>문구도 제가 다 써야 하나요?</summary>
+      <p>상품 이름과 알리고 싶은 점만 편하게 적어 주세요. 화면에 들어가는 길이로 다듬는 건 저희가 해요. 식품과 건강기능식품은 효능처럼 읽히는 표현은 넣지 않아요.</p>
+    </details>
+    <details>
+      <summary>영상에 소리가 들어가나요?</summary>
+      <p>소리 없는 영상으로 보내 드려요. 릴스나 쇼츠에 올리실 때 원하는 음악을 직접 고르실 수 있어요.</p>
+    </details>
+    <details>
+      <summary>어떤 파일로 받나요?</summary>
+      <p>세로 1080×1920, 15초 길이의 mp4 파일이에요. 릴스, 쇼츠, 틱톡 같은 세로 영상 자리에 맞춘 규격입니다.</p>
+    </details>
+  </section>
+
+  <section id="apply" style="border-top:0; padding-top:20px">
+    <div class="apply">
+      <h2>신청하는 방법</h2>
+      <p>스레드 글에 <b>영상</b>이라고 댓글을 남겨 주시면 안내해 드려요.</p>
+      <p>메일이 편하시면 상품 사진 3장과 상품 이름을 아래 주소로 바로 보내 주셔도 돼요.</p>
+      <div class="mail">
+        <a href="mailto:heejae711@gmail.com">heejae711@gmail.com</a>
+        <button type="button" id="copy">주소 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>닥터훅, 대표 양희재</footer>
+</div>
+
+<script>
+(function(){
+  // 화면에 보이는 영상만 재생한다. 움직임 줄이기를 켠 분에게는 자동 재생하지 않는다.
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = document.querySelectorAll('video');
+  if(!reduce && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ var p = e.target.play(); if(p && p.catch) p.catch(function(){}); }
+        else { e.target.pause(); }
+      });
+    }, {threshold:0.6});
+    vids.forEach(function(v){ io.observe(v); });
+  }
+  var btn = document.getElementById('copy');
+  btn.addEventListener('click', function(){
+    var done = function(){ btn.textContent = '복사했어요'; setTimeout(function(){ btn.textContent = '주소 복사'; }, 1800); };
+    try{
+      navigator.clipboard.writeText('heejae711@gmail.com').then(done, function(){ btn.textContent = '주소를 길게 눌러 복사해 주세요'; });
+    }catch(err){ btn.textContent = '주소를 길게 눌러 복사해 주세요'; }
+  });
+})();
+</script>
+</body>
+</html>
